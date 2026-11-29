@@ -1,10 +1,10 @@
 // Создаётся при сборке (sw-plugin.ts). Версия меняется вместе с файлами сборки.
-const CACHE = 'kanji-1c1fc7058d89';
+const CACHE = 'kanji-9d5eb817edcd';
 const FILES = [
   "./",
   "apple-touch-icon.png",
-  "assets/index-D3lnLacn.js",
-  "assets/index-Dg8YRuLo.css",
+  "assets/index-BU-dDJnc.css",
+  "assets/index-DX7EilYw.js",
   "icon-192.png",
   "icon-512.png",
   "index.html",
