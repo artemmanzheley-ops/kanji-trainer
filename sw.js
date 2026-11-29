@@ -1,18 +1,25 @@
 // Создаётся при сборке (sw-plugin.ts). Версия меняется вместе с файлами сборки.
-const CACHE = 'kanji-2dc54f7de997';
+const CACHE = 'kanji-716e68b6d7c6';
 const FILES = [
   "./",
   "apple-touch-icon.png",
-  "assets/index-C-cdvDpE.js",
-  "assets/index-Cytdc8m4.css",
+  "assets/index-CaS9q4vL.js",
+  "assets/index-JwLeYSxD.css",
   "icon-192.png",
   "icon-512.png",
   "index.html",
   "manifest.webmanifest"
 ];
 
+// cache: 'reload' — мимо HTTP-кэша браузера: хостинг разрешает хранить страницу до 10 минут,
+// и без этого в новый кэш могла бы попасть прежняя index.html со ссылками на старые файлы.
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)).then(() => self.skipWaiting()));
+  event.waitUntil(
+    caches
+      .open(CACHE)
+      .then((cache) => cache.addAll(FILES.map((file) => new Request(file, { cache: 'reload' }))))
+      .then(() => self.skipWaiting()),
+  );
 });
 
 self.addEventListener('activate', (event) => {
@@ -28,9 +35,10 @@ self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
   if (request.mode === 'navigate') {
-    // Страница — сначала из сети, чтобы новая версия приходила сразу; без сети — сохранённая.
+    // Страница — сначала из сети (с проверкой у сервера, мимо HTTP-кэша), чтобы новая версия приходила сразу;
+    // без сети — сохранённая.
     event.respondWith(
-      fetch(request)
+      fetch(new Request(request, { cache: 'no-cache' }))
         .then((response) => {
           if (response.ok) {
             const copy = response.clone();
