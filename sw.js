@@ -1,8 +1,8 @@
-const CACHE = 'kanji-trainer-24498d47ade6';
+const CACHE = 'kanji-trainer-65914b81ef79';
 const SCOPE = self.registration.scope;
 const FILES = ['index.html', 'quiz.html', 'manifest.webmanifest', 'apple-touch-icon.png?v=gaku1',
   'icon-192.png?v=gaku1', 'icon-512.png?v=gaku1', 'assets/story.webp', 'assets/sky.webp', 'assets/fuji.webp', 'assets/animals.webp',
-  'app.js?v=24498d47ade6','app.css?v=24498d47ade6'];
+  'app.js?v=65914b81ef79','app.css?v=65914b81ef79'];
 const HOME = new URL('index.html', SCOPE).href;
 const paths = new Set(FILES.map(f => new URL(f, SCOPE).href));
 

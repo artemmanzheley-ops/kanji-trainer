@@ -607,14 +607,15 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:529px){.world-view .picture{aspect-ratio:1.13}.world-view .picture::before{inset:-8.5% -1.8%}.world-view .animal-name{margin-top:6px}.world-view .goal{margin-top:4px}}
 
 
-/* Single-character quiz. The Minna pair rounds retain their own timer and settings. */
+/* Whole words from the four original lessons. The Minna pair rounds retain their own timer and settings. */
 .quiz-modes .segment>label{flex:1 1 0}
+.quiz-modes .segment>label:last-child{flex-grow:1.22}
 .quiz-modes .segment label span{font-size:.97rem;min-height:44px;line-height:1.16;text-wrap:balance;padding-block:5px;font-weight:500}
 .quiz-modes .segment input:checked+span{font-weight:650}
 .sign-lesson-link{margin-top:10px}
 .sign-total{color:var(--color-muted);font-size:.89rem;font-weight:530}
 .sign-picks .jump{min-height:82px;padding-block:16px}
-.sign-picks .symbol{font-size:1.55rem;font-weight:550;width:46px;height:46px;border-radius:15px}
+.sign-picks .symbol{font-size:1.11rem;font-weight:550;width:64px;height:48px;white-space:nowrap;border-radius:15px}
 .sign-picks .jump-label small{margin-top:5px}
 .sign-picks progress{margin:7px 0 0;height:4px}
 .sign-goal{display:flex;gap:10px;align-items:flex-start;margin:18px 10px;color:var(--color-muted);font-size:.91rem}
@@ -623,35 +624,40 @@ body:has(dialog[open]){overflow:hidden}
 .sign-done,.sign-win{color:var(--green)}
 .sign-question{text-align:center;padding:clamp(18px,5svh,52px) 0 15px}
 .sign-question h2{font-size:1.19rem;letter-spacing:-.02em;font-weight:570}
-.sign-large{font:500 clamp(6.2rem,17svh,10rem)/1.16 "Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif}
+.sign-large{font:500 min(7.5rem,16svh,calc((100vw - 54px) / var(--length)))/1.27 "Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;white-space:nowrap;text-align:center}
 .sign-question .sign-large{margin:clamp(14px,3svh,36px) 0 10px}
 .sign-retry{min-height:24px;font-weight:560;color:var(--color-error);font-size:.97rem}
 .sign-retry span,.sign-win span{margin-left:6px;font-weight:500;font-size:.94em}
 .sign-task .choice{display:grid;align-items:center;width:100%}
 .sign-explanation{animation:appear .24s ease-out}
 .sign-win{margin-top:20px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:1.05rem;font-weight:660}
-.sign-pair{display:flex;align-items:center;justify-content:center;gap:18px;margin:18px auto 22px;line-height:1.35}
-.sign-pair .sign-large{font-size:clamp(4.2rem,21vw,6.5rem);flex:none}
-.sign-pair h2{font-size:clamp(1.28rem,5vw,1.64rem)}
-.sign-pair h2+div{margin-top:7px;font-size:.95rem;color:var(--color-muted)}
-.sign-pair b{color:var(--color-ink)}
+.word-answer{text-align:center;margin:14px auto 18px}
+.word-answer h2{font-size:clamp(2.6rem,13vw,3.6rem);font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;font-weight:530;line-height:1.2;white-space:nowrap}
+.word-kana{color:var(--color-muted);font-weight:520;font-size:1.07rem;margin-bottom:4px}
+.word-translation{font-size:1.21rem;font-weight:610;margin:8px auto 0;line-height:1.25;text-wrap:balance}
+.word-answer .say{gap:5px;font-size:.94rem;margin-bottom:-7px}
 .sign-info{padding:0 var(--gap)}
-.sign-usage{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:10px;flex-wrap:wrap}
-.sign-info .ruby-word{font-size:1.72rem;font-weight:540;line-height:1.4;color:var(--color-ink)}
-.sign-translation{margin-top:3px}
-.sign-usage .say{gap:6px;font-size:.9rem}
-.sign-memory,.sign-parts{border-top:1px solid var(--color-line)}
-.sign-memory{padding:16px 0}
-.sign-memory h3{display:flex;align-items:center;gap:6px;font-size:1.03rem;letter-spacing:-.012em;margin:0}
+.sign-memory{padding:18px 0}
+.sign-info h3{display:flex;align-items:center;gap:7px;font-size:1.07rem;letter-spacing:-.014em;margin:0}
 .sign-memory h3 svg{color:var(--color-primary)}
-.sign-memory p{margin:8px 0 0;font-size:1.03rem;line-height:1.47}
-.sign-key{display:flex;align-items:center;gap:9px;font-size:.925rem;color:var(--color-muted);margin-top:12px}
-.sign-key [lang=ja],.sign-parts li b{color:var(--color-primary);background:var(--color-pale);font-size:1.18rem;width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center}
-.sign-parts summary{padding:13px 0;font-weight:520;color:var(--color-primary)}
-.sign-parts p{font-size:.94rem;margin:0;padding-bottom:15px}
-.sign-parts ul{list-style:none;margin:0;padding:0 0 15px;display:grid;gap:8px}
+.sign-memory p,.word-part p{margin:8px 0 0;font-size:1rem;line-height:1.49}
+.word-explanation{border-top:1px solid var(--color-line);padding-top:17px}
+.word-part{padding:14px 0 8px}
+.word-part+.word-part{border-top:1px solid var(--color-line)}
+.part-head,.sign-parts summary{display:flex;gap:12px;align-items:center}
+.part-head b{font-size:1.055rem;line-height:1.24}
+.part-head small{display:block;margin-top:2px;font-size:.89rem}
+.part-head small span{color:var(--color-ink)}
+.part-glyph{font-size:1.75rem;font-weight:530;width:48px;height:48px;display:grid;place-items:center;flex:none;border-radius:14px;background:var(--color-pale);color:var(--color-primary)}
+.sign-parts summary{list-style:none;min-height:44px;gap:7px;font-size:.92rem;color:var(--color-primary);font-weight:530}
+.sign-parts summary::-webkit-details-marker{display:none}
+.sign-parts summary [lang=ja]{font-size:1.12rem}
+.sign-parts[open] summary svg{transform:rotate(180deg)}
+.sign-parts p{font-size:.94rem;margin:0;padding-bottom:12px}
+.sign-parts ul{list-style:none;margin:0;padding:0 0 11px;display:grid;gap:8px}
 .sign-parts li{display:flex;align-items:center;gap:11px;font-size:.95rem}
-.sign-explanation .next-action{margin-top:10px;position:static;background:none}
+.sign-parts li b{background:var(--color-field);font-size:1.18rem;width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center}
+.sign-explanation .next-action{position:static;background:none;margin-top:8px}
 .sign-explanation .next-action button{animation:allow-next .28s step-end}
 @keyframes allow-next{from{pointer-events:none}to{pointer-events:auto}}
 .sign-results .link-button{color:var(--color-primary)}
@@ -659,18 +665,21 @@ body:has(dialog[open]){overflow:hidden}
 .sign-results .numbers{margin-bottom:17px}
 .sign-results .btn{margin-bottom:10px}
 .sign-repeat>div{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
-.sign-repeat span{display:grid;place-items:center;width:42px;height:42px;font-size:1.27rem;background:var(--color-surface);border-radius:12px}
+.sign-repeat span{display:grid;place-items:center;min-width:42px;min-height:42px;padding:5px 11px;white-space:nowrap;font-size:1.2rem;background:var(--color-surface);border-radius:12px}
 @media(min-width:880px){.app[data-section^=kanji-quiz] #main{max-width:575px}}
 @media(max-height:680px){
   .sign-question{padding:16px 0 8px}
-  .sign-question .sign-large{margin:10px 0 4px;font-size:5.5rem}
+  .sign-question .sign-large{margin:10px 0 4px;font-size:min(5.5rem,calc((100vw - 44px) / var(--length)))}
   .sign-pair{margin:10px auto}.sign-win{margin-top:14px}
   .sign-usage,.sign-memory{padding:11px 0}
 }
 @media(max-width:360px){
   .quiz-modes .segment label span{font-size:.82rem}
-  .sign-picks .jump{min-height:72px;padding:12px}
+  .sign-setup .page-head{margin-bottom:10px}
+  .sign-setup .round-brief{margin-top:16px}
+  .sign-setup .round-brief>p{font-size:.875rem;margin-bottom:11px}
+  .sign-picks .jump{min-height:63px;padding:9px 10px;gap:9px}
   .sign-picks .jump-label strong{font-size:.96rem}
-  .sign-pair{gap:12px}
+  .sign-picks .symbol{width:54px;height:42px;font-size:1rem}
 }
 @media(prefers-reduced-motion:reduce){.flash{display:none}}
