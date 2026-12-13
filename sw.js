@@ -1,55 +1,32 @@
-// Создаётся при сборке (sw-plugin.ts). Версия меняется вместе с файлами сборки.
-const CACHE = 'kanji-def7c6bbdad9';
-const FILES = [
-  "./",
-  "apple-touch-icon.png",
-  "assets/index-BU-dDJnc.css",
-  "assets/index-CeaxS-Wp.js",
-  "icon-192.png",
-  "icon-512.png",
-  "index.html",
-  "manifest.webmanifest"
-];
+const CACHE = 'kanji-trainer-1dbfb4df386b';
+const SCOPE = self.registration.scope;
+const FILES = ['index.html', 'quiz.html', 'manifest.webmanifest', 'apple-touch-icon.png?v=gaku1',
+  'icon-192.png?v=gaku1', 'icon-512.png?v=gaku1', 'assets/story.webp', 'assets/sky.webp', 'assets/fuji.webp', 'assets/animals.webp',
+  'app.js?v=1dbfb4df386b','app.css?v=1dbfb4df386b'];
+const HOME = new URL('index.html', SCOPE).href;
+const paths = new Set(FILES.map(f => new URL(f, SCOPE).href));
 
-// cache: 'reload' — мимо HTTP-кэша браузера: хостинг разрешает хранить страницу до 10 минут,
-// и без этого в новый кэш могла бы попасть прежняя index.html со ссылками на старые файлы.
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches
-      .open(CACHE)
-      .then((cache) => cache.addAll(FILES.map((file) => new Request(file, { cache: 'reload' }))))
-      .then(() => self.skipWaiting()),
-  );
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE)
+    .then(cache => cache.addAll([...paths].map(url=>new Request(url, {cache:'reload'}))))
+    .then(()=>self.skipWaiting()));
 });
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches
-      .keys()
-      .then((keys) => Promise.all(keys.filter((key) => key.startsWith('kanji-') && key !== CACHE).map((key) => caches.delete(key))))
-      .then(() => self.clients.claim()),
-  );
+self.addEventListener('activate', event => {
+  event.waitUntil(caches.keys()
+    .then(keys=>Promise.all(keys.filter(k=>k.startsWith('kanji-') && k!==CACHE).map(k=>caches.delete(k))))
+    .then(()=>self.clients.claim()));
 });
-
-self.addEventListener('fetch', (event) => {
-  const request = event.request;
-  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
-  if (request.mode === 'navigate') {
-    // Страница — сначала из сети (с проверкой у сервера, мимо HTTP-кэша), чтобы новая версия приходила сразу;
-    // без сети — сохранённая.
-    event.respondWith(
-      fetch(new Request(request, { cache: 'no-cache' }))
-        .then((response) => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE).then((cache) => cache.put('index.html', copy));
-          }
-          return response;
-        })
-        .catch(() => caches.match('index.html')),
-    );
-    return;
+self.addEventListener('fetch', event=>{
+  const req = event.request;
+  if(req.method!=='GET' || !req.url.startsWith(SCOPE)) return;
+  const url = new URL(req.url);
+  if(req.mode==='navigate'){
+    url.hash = url.search = '';
+    const page = url.href===SCOPE ? HOME : url.href;
+    if(!paths.has(page)) return;
+    event.respondWith(fetch(new Request(req,{cache:'no-cache'})).then(async res =>
+      res.ok ? res : (await caches.match(page)) || res).catch(()=>caches.match(page)));
+  } else if(paths.has(url.href)) {
+    event.respondWith(caches.open(CACHE).then(async cache=>(await cache.match(req)) || fetch(req)));
   }
-  // Файлы сборки с хешем в имени не меняются — сначала из кэша.
-  event.respondWith(caches.match(request, { ignoreSearch: true }).then((cached) => cached || fetch(request)));
 });
