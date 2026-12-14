@@ -930,3 +930,11 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(min-width:680px){.day-surface{padding-inline:25px}.day-word{flex:0 1 30%}.day-open{gap:25px}.day-text{padding-left:25px}}
 
+
+.cloud-row{margin-bottom:12px}
+.cloud-sheet{padding:10px 0 0;overflow-wrap:anywhere}
+.cloud-sheet>svg{color:var(--color-primary)}
+.cloud-sheet h2{margin:10px 0 16px}
+.cloud-sheet p,.cloud-sheet small{display:block;color:var(--color-muted);line-height:1.45;margin:14px 0}
+.cloud-sheet .btn{width:100%;margin-bottom:10px}
+.cloud-sheet summary{cursor:pointer;color:var(--color-primary);padding:10px 0}
