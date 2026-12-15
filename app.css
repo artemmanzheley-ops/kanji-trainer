@@ -404,6 +404,8 @@ body:has(dialog[open]){overflow:hidden}
   background:var(--color-surface);border:1.5px solid transparent;border-radius:18px;box-shadow:0 1px 3px #17214710,0 3px 9px #17214705;line-height:1.2;
   font-size:1.055rem;letter-spacing:-.015em;font-weight:520;hyphens:auto}
 .card .face{display:grid;gap:5px;align-content:center;min-width:0}
+.board .card[lang=ru] .face{width:100%;grid-template-columns:minmax(0,1fr)}
+.board .card[lang=ru] .given{white-space:normal;overflow-wrap:anywhere;line-height:1.25;hyphens:auto}
 .card[lang=ja]{font-size:1.36rem;font-weight:500;line-height:1.25;letter-spacing:.01em;hyphens:none}
 .card.long{font-size:.91rem}
 .card[lang=ja].long{font-size:1.09rem;line-height:1.2}
@@ -866,7 +868,7 @@ body:has(dialog[open]){overflow:hidden}
 .library-count{margin:0 3px 8px;color:var(--color-muted);font-size:.84rem;min-height:28px}
 .library-count button{color:var(--color-primary);min-height:44px}
 .library .entry{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) min-content;overflow-wrap:anywhere}
-.library .gloss{font-size:.95rem;color:var(--color-ink);display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:5}
+.library .gloss{font-size:.95rem;color:var(--color-ink);min-width:0;white-space:normal;overflow-wrap:anywhere;hyphens:auto}
 .library .gloss small{display:block;margin-top:5px;color:var(--color-muted);font-weight:450}
 .library .lemma b{font-size:1.15rem;letter-spacing:0}
 .library .lemma span{overflow-wrap:anywhere}
@@ -898,6 +900,8 @@ body:has(dialog[open]){overflow:hidden}
   .library .entry .lemma b{font-size:1.06rem}
   .library .gloss{font-size:.89rem}
 }
+
+.form-table span,.usage span{min-width:0;overflow-wrap:anywhere;hyphens:auto}
 
 .daily{grid-column:1/-1;margin:15px 0 -5px;min-width:0}
 .day-surface,.day-open,.day-links,.day-row{display:flex;align-items:center;gap:12px}
