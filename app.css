@@ -414,11 +414,10 @@ body:has(dialog[open]){overflow:hidden}
 .card[data-wrong=true]{color:var(--color-error);background:var(--color-error-pale);border-color:var(--color-error)}
 .empty-place{display:block;min-height:var(--row)}
 .empty-place[data-side=ru]{grid-column:1}.empty-place[data-side=ja]{grid-column:2}
+.empty-place.waiting{display:grid;place-items:center;background:var(--color-pale);color:var(--color-muted);border-radius:16px;letter-spacing:4px;font-size:1.35rem}
 @media(prefers-reduced-motion:no-preference){
-  .card[data-new=true]{animation:pair-arrival .32s ease-out}
-  .card[data-new=true] .face{animation:pair-fade .29s ease-out}
-  @keyframes pair-arrival{0%{background:var(--green-soft);transform:scale(.96)}100%{transform:scale(1)}}
-  @keyframes pair-fade{0%,23%{opacity:0;transform:translateY(4px)}100%{opacity:1;transform:translateY(0)}}
+  .empty-place.waiting{animation:match-clear .38s ease-out}
+  @keyframes match-clear{from{background:var(--green-soft);color:var(--green)}}
 }
 .flash{pointer-events:none;position:fixed;inset:0;z-index:9;animation:pulse .48s ease-out both}
 [data-feedback=wrong] .flash{background:#ff222220;box-shadow:inset 0 0 85px #fc323540}
